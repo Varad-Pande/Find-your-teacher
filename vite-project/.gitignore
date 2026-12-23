@@ -9,8 +9,13 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-student
+dist-faculty
 dist-ssr
 *.local
+
+# Runtime persisted API store
+server/data.json
 
 # Editor directories and files
 .vscode/*

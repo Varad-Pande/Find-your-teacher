@@ -1,0 +1,170 @@
+/* Exact 6-column VIERP wave-gradient module tile grid */
+.vierp-module-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.vierp-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 158px;
+  padding: 0;
+  border: 1px solid #e3e8f2;
+  border-radius: var(--radius-tile);
+  background: #ffffff;
+  box-shadow: var(--vierp-shadow-card);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.vierp-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--vierp-shadow-hover);
+  border-color: #b4c8f0;
+}
+
+.vierp-tile.live-module {
+  border-color: #bfd3f8;
+}
+
+.vierp-tile.live-module:hover {
+  border-color: var(--vierp-blue);
+}
+
+/* Soft periwinkle vertical gradient upper area matching screenshot */
+.tile-gradient-top {
+  position: relative;
+  width: 100%;
+  height: 112px;
+  background: linear-gradient(
+    180deg,
+    #b3c8f2 0%,
+    #cddbf8 45%,
+    #e5ecfc 85%,
+    #f0f4fe 100%
+  );
+  padding: 18px 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tile-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.25;
+  z-index: 2;
+}
+
+.tile-live-pill {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--vierp-active-bg);
+  color: var(--vierp-active-text);
+  border: 1px solid #bbf7d0;
+  z-index: 3;
+  letter-spacing: 0.02em;
+}
+
+.tile-live-pill.blue {
+  background: #ffffff;
+  color: var(--vierp-blue);
+  border-color: #bfdbfe;
+}
+
+/* Smooth curved white wave arc separating blue top and white bottom */
+.tile-wave-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 36px;
+  display: block;
+  pointer-events: none;
+}
+
+/* Centered white circular medallion overlapping the curve */
+.tile-white-bottom {
+  flex: 1;
+  background: #ffffff;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.tile-icon-circle {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.vierp-tile:hover .tile-icon-circle {
+  transform: translateX(-50%) scale(1.06);
+  border-color: #93b4f5;
+}
+
+.tile-grid-empty {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border: 1px solid var(--vierp-border);
+  border-radius: var(--radius-md);
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--vierp-text-muted);
+}
+
+@media (max-width: 1380px) {
+  .vierp-module-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .vierp-module-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .vierp-module-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 540px) {
+  .vierp-module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .vierp-tile {
+    height: 148px;
+  }
+}
